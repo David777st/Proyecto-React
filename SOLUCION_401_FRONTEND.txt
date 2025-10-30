@@ -1,0 +1,84 @@
+====================================================================
+  SOLUCIÓN ERROR 401 - Frontend
+====================================================================
+
+DIAGNÓSTICO:
+--------------------------------------------------------------------
+✅ Backend funciona correctamente
+✅ Las credenciales son válidas
+✅ Los usuarios están en la base de datos
+❌ El frontend NO se está comunicando bien con el backend
+
+====================================================================
+SOLUCIÓN PASO A PASO:
+====================================================================
+
+PASO 1 - Detener el frontend actual:
+--------------------------------------------------------------------
+En la terminal donde está corriendo el frontend:
+  Presiona: Ctrl + C
+
+PASO 2 - Limpiar caché del frontend:
+--------------------------------------------------------------------
+cd "C:\Users\oscar\OneDrive\Escritorio\Proyecto React\gestor-archivos-frontend"
+npm cache clean --force
+rd /s /q node_modules\.cache
+
+PASO 3 - Reiniciar el frontend:
+--------------------------------------------------------------------
+npm start
+
+PASO 4 - Limpiar caché del navegador:
+--------------------------------------------------------------------
+1. Presiona Ctrl + Shift + Delete
+2. Selecciona "Caché" e "Imágenes y archivos en caché"
+3. Haz clic en "Borrar datos"
+
+O simplemente:
+  Presiona Ctrl + F5 en la página de login
+
+PASO 5 - Intentar login de nuevo:
+--------------------------------------------------------------------
+Email:    facturador8@empresa.com
+Password: facturador8
+
+====================================================================
+VERIFICACIÓN MANUAL:
+====================================================================
+
+Si aún no funciona, prueba esto en la consola del navegador (F12):
+
+fetch('http://localhost:8000/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    email: 'facturador8@empresa.com',
+    password: 'facturador8'
+  })
+})
+.then(r => r.json())
+.then(data => console.log('✅ Login exitoso:', data))
+.catch(err => console.error('❌ Error:', err))
+
+Si esto funciona, el problema es el proxy del frontend.
+
+====================================================================
+SOLUCIÓN ALTERNATIVA - Cambiar URL del API:
+====================================================================
+
+Si el proxy no funciona, edita:
+gestor-archivos-frontend/src/services/api.ts
+
+Cambia línea 24:
+  const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
+
+Por:
+  const API_BASE_URL = 'http://localhost:8000';
+
+Guarda y el frontend se recargará automáticamente.
+
+====================================================================
+
+
+
+

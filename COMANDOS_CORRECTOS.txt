@@ -1,0 +1,61 @@
+====================================================================
+  COMANDOS CORRECTOS PARA EJECUTAR EL SISTEMA
+====================================================================
+
+UBICACIÓN CORRECTA DEL PROYECTO:
+--------------------------------------------------------------------
+C:\Users\oscar\OneDrive\Escritorio\Proyecto React
+
+====================================================================
+OPCIÓN 1 - SCRIPT RECOMENDADO (Más fácil):
+====================================================================
+
+Doble clic en cualquiera de estos archivos:
+
+✓ REINICIAR_SISTEMA.bat  (Inicia todo automáticamente)
+✓ INICIAR_BACKEND.bat    (Solo backend)
+✓ INICIAR_FRONTEND.bat   (Solo frontend)
+
+====================================================================
+OPCIÓN 2 - COMANDOS MANUALES:
+====================================================================
+
+Pasos:
+
+1. Abre PowerShell o CMD
+
+2. Navega al proyecto:
+   cd "C:\Users\oscar\OneDrive\Escritorio\Proyecto React"
+
+3. Para Backend (en una terminal):
+   cd backend
+   python main.py
+
+4. Para Frontend (en OTRA terminal):
+   cd ..\gestor-archivos-frontend
+   npm start
+
+====================================================================
+CREDENCIALES PARA INICIAR SESIÓN:
+====================================================================
+
+ADMINISTRADOR:
+  Email:    facturador777@empresa.co
+  Password: facturador777
+
+USUARIO:
+  Email:    facturador8@empresa.com
+  Password: facturador8
+
+====================================================================
+URLS DEL SISTEMA:
+====================================================================
+Frontend:  http://localhost:3000
+Backend:   http://localhost:8000
+API Docs:  http://localhost:8000/docs
+
+====================================================================
+
+
+
+

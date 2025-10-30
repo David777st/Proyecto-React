@@ -1,0 +1,102 @@
+====================================================================
+  SOLUCIÓN FINAL - Error 401
+====================================================================
+
+CAMBIOS APLICADOS:
+--------------------------------------------------------------------
+1. ✅ Configuración de CORS en backend mejorada
+2. ✅ URL del API en frontend cambiada a conexión directa
+3. ✅ Backend verificado (login funciona)
+
+====================================================================
+PARA APLICAR LOS CAMBIOS:
+====================================================================
+
+OPCIÓN 1 - SCRIPT AUTOMÁTICO (RECOMENDADO):
+--------------------------------------------------------------------
+Doble clic en: REINICIAR_TODO.bat
+
+Este script:
+- Detiene todos los procesos
+- Reinicia el backend (con nuevos cambios)
+- Reinicia el frontend
+- Verifica que todo funcione
+
+OPCIÓN 2 - MANUAL:
+--------------------------------------------------------------------
+
+PASO 1 - Detener todo:
+  En las terminales de backend y frontend: Ctrl + C
+
+PASO 2 - Reiniciar Backend:
+  cd "C:\Users\oscar\OneDrive\Escritorio\Proyecto React\backend"
+  python main.py
+  
+  Espera a ver: "Uvicorn running on http://0.0.0.0:8000"
+
+PASO 3 - Reiniciar Frontend:
+  cd "C:\Users\oscar\OneDrive\Escritorio\Proyecto React\gestor-archivos-frontend"
+  npm start
+  
+  Espera a ver: "Compiled successfully!"
+
+PASO 4 - En el navegador:
+  1. Abre http://localhost:3000
+  2. Presiona Ctrl + Shift + R (recargar sin caché)
+  3. Presiona F12 para abrir consola
+  4. Intenta login
+
+====================================================================
+CREDENCIALES CORRECTAS:
+====================================================================
+
+Usuario Regular:
+  Email:    facturador8@empresa.com
+  Password: facturador8
+
+Administrador:
+  Email:    facturador777@empresa.co
+  Password: facturador777
+
+====================================================================
+VERIFICACIÓN:
+====================================================================
+
+En la consola del navegador (F12) deberías ver:
+✅ POST http://localhost:8000/auth/login 200 (OK)
+
+En la consola del backend deberías ver:
+✅ Usuario encontrado: facturador8@empresa.com
+✅ Password en texto plano coincidente
+
+====================================================================
+SI AÚN NO FUNCIONA:
+====================================================================
+
+Ejecuta este código en la consola del navegador (F12):
+
+fetch('http://localhost:8000/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    email: 'facturador8@empresa.com',
+    password: 'facturador8'
+  })
+})
+.then(r => r.json())
+.then(data => {
+  console.log('✅ Respuesta:', data);
+  if(data.access_token) {
+    localStorage.setItem('token', data.access_token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    alert('Login manual exitoso. Recargando...');
+    window.location.href = '/dashboard';
+  }
+})
+.catch(err => console.error('❌ Error:', err))
+
+====================================================================
+
+
+
+

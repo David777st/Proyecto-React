@@ -1,0 +1,64 @@
+====================================================================
+  GESTOR DE ARCHIVOS - INICIO RÁPIDO
+====================================================================
+
+CREDENCIALES PARA INICIAR SESIÓN:
+====================================================================
+
+✓ ADMINISTRADOR:
+  Email:    facturador777@empresa.co
+  Password: facturador777
+
+✓ USUARIO:
+  Email:    facturador8@empresa.com  
+  Password: facturador8
+
+====================================================================
+COMANDOS PARA EJECUTAR:
+====================================================================
+
+OPCIÓN 1 - AUTOMÁTICO (Recomendado):
+--------------------------------------------------------------------
+  REINICIAR_SISTEMA.bat
+
+OPCIÓN 2 - MANUAL (2 Ventanas separadas):
+--------------------------------------------------------------------
+
+VENTANA 1 - Backend:
+  cd backend
+  python main.py
+
+VENTANA 2 - Frontend:
+  cd gestor-archivos-frontend
+  npm start
+
+====================================================================
+URLs DEL SISTEMA:
+====================================================================
+Frontend:  http://localhost:3000
+Backend:   http://localhost:8000
+API Docs:  http://localhost:8000/docs
+Health:    http://localhost:8000/health
+
+====================================================================
+TODOS LOS USUARIOS EN LA BASE DE DATOS:
+====================================================================
+
+ADMIN:
+  1. admin@gestorarchivos.com (password hash - no funcional)
+  9. facturador777@empresa.co - facturador777 ✓ FUNCIONA
+
+USER:
+  3. facturador1@empresa.com (password hash - no funcional)
+  4. facturador2@empresa.com (password hash - no funcional)
+  5. facturador3@empresa.com (password hash - no funcional)
+  6. facturador4@empresa.com (password hash - no funcional)
+  8. facturador8@empresa.com - facturador8 ✓ FUNCIONA
+
+====================================================================
+NOTA: Solo 2 usuarios tienen passwords funcionales
+====================================================================
+
+
+
+

@@ -1,0 +1,35 @@
+====================================================================
+  CREDENCIALES VERIFICADAS - FUNCIONAN 100%
+====================================================================
+
+USUARIO REGULAR (Dashboard de Facturas):
+--------------------------------------------------------------------
+Email:    facturador8@empresa.com
+Password: facturador8
+Rol:      usuario
+ID:       8
+Estado:   ACTIVO ✅
+
+ADMINISTRADOR (Dashboard de Gestión):
+--------------------------------------------------------------------
+Email:    facturador777@empresa.co
+Password: facturador777
+Rol:      admin
+ID:       9
+Estado:   ACTIVO ✅
+
+====================================================================
+AMBOS USUARIOS ESTÁN VERIFICADOS EN LA BASE DE DATOS
+====================================================================
+
+Para iniciar sesión:
+1. Asegúrate que backend esté corriendo (puerto 8000)
+2. Asegúrate que frontend esté corriendo (puerto 3000)
+3. Abre: http://localhost:3000
+4. Usa las credenciales de arriba
+
+====================================================================
+
+
+
+

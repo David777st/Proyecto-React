@@ -1,0 +1,96 @@
+====================================================================
+  SOLUCIÓN ERROR 504 - Gateway Timeout
+====================================================================
+
+PROBLEMA:
+--------------------------------------------------------------------
+El backend no está corriendo, por eso el frontend no puede
+conectarse.
+
+====================================================================
+SOLUCIÓN PASO A PASO:
+====================================================================
+
+PASO 1 - Detener procesos anteriores:
+--------------------------------------------------------------------
+Presiona: Ctrl + C en cualquier terminal que esté corriendo
+
+PASO 2 - Abrir DOS terminales separadas:
+--------------------------------------------------------------------
+
+Terminal 1 - Backend:
+  cd "C:\Users\oscar\OneDrive\Escritorio\Proyecto React"
+  cd backend
+  python main.py
+
+  Deberías ver:
+  ============================================================
+  INICIANDO SERVIDOR FASTAPI
+  URL Base: http://localhost:8000
+  ...
+
+  DEJA ESTA TERMINAL ABIERTA
+
+Terminal 2 - Frontend:
+  cd "C:\Users\oscar\OneDrive\Escritorio\Proyecto React"
+  cd gestor-archivos-frontend
+  npm start
+
+  Deberías ver:
+  Compiled successfully!
+  Local: http://localhost:3000
+
+  DEJA ESTA TERMINAL ABIERTA
+
+PASO 3 - Verificar:
+--------------------------------------------------------------------
+1. Abre navegador: http://localhost:8000/docs
+   Deberías ver la documentación de Swagger
+
+2. Abre navegador: http://localhost:3000
+   Deberías ver la página de login
+
+PASO 4 - Iniciar sesión:
+--------------------------------------------------------------------
+Email: facturador777@empresa.co
+Password: facturador777
+
+====================================================================
+O BIEN USA EL SCRIPT AUTOMÁTICO:
+====================================================================
+
+Doble clic en: INICIAR_TODO_FIXED.bat
+
+Este script:
+- ✓ Verifica que las carpetas existan
+- ✓ Detiene procesos anteriores
+- ✓ Inicia backend
+- ✓ Espera 10 segundos
+- ✓ Verifica que backend responde
+- ✓ Inicia frontend
+- ✓ Muestra URLs y credenciales
+
+====================================================================
+IMPORTANTE:
+====================================================================
+✓ Siempre inicia el BACKEND primero
+✓ Espera 10 segundos antes de iniciar el frontend
+✓ Mantén AMBAS terminales abiertas
+✓ NO cierres ninguna terminal
+
+====================================================================
+VERIFICACIÓN RÁPIDA:
+====================================================================
+¿Backend corriendo?
+Abre: http://localhost:8000/docs
+
+¿Frontend corriendo?
+Abre: http://localhost:3000
+
+Si ambos funcionan, el login debería trabajar.
+
+====================================================================
+
+
+
+

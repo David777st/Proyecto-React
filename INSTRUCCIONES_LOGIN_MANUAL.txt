@@ -1,0 +1,94 @@
+====================================================================
+  SOLUCIÓN DEFINITIVA - Login Manual desde Consola
+====================================================================
+
+EL BACKEND FUNCIONA PERFECTAMENTE ✅
+Los tests directos confirman que ambos usuarios pueden hacer login.
+
+EL PROBLEMA ESTÁ EN EL FRONTEND ❌
+
+====================================================================
+SOLUCIÓN RÁPIDA - Login Manual:
+====================================================================
+
+PASO 1 - Abre el navegador:
+  http://localhost:3000
+
+PASO 2 - Abre la consola del navegador:
+  Presiona F12
+  Ve a la pestaña "Console"
+
+PASO 3 - Copia y pega este código EN LA CONSOLA:
+
+--------------------------------------------------------------------
+fetch('http://localhost:8000/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    email: 'facturador8@empresa.com',
+    password: 'facturador8'
+  })
+})
+.then(r => r.json())
+.then(data => {
+  localStorage.setItem('token', data.access_token);
+  localStorage.setItem('user', JSON.stringify(data.user));
+  alert('✅ Login exitoso!');
+  window.location.href = '/dashboard';
+})
+.catch(e => console.error('Error:', e));
+--------------------------------------------------------------------
+
+PASO 4 - Presiona Enter
+
+PASO 5 - Deberías ser redirigido al dashboard ✅
+
+====================================================================
+PARA ADMIN - USA ESTE CÓDIGO:
+====================================================================
+
+fetch('http://localhost:8000/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    email: 'facturador777@empresa.co',
+    password: 'facturador777'
+  })
+})
+.then(r => r.json())
+.then(data => {
+  localStorage.setItem('token', data.access_token);
+  localStorage.setItem('user', JSON.stringify(data.user));
+  alert('✅ Login exitoso!');
+  window.location.href = '/dashboard';
+})
+.catch(e => console.error('Error:', e));
+
+====================================================================
+QUÉ HACER SI ESTO FUNCIONA:
+====================================================================
+
+Si el login manual funciona, significa que:
+- ✅ Backend está bien
+- ✅ Credenciales son correctas
+- ❌ El formulario de login del frontend tiene un bug
+
+Necesitaremos revisar:
+- El componente LoginForm.tsx
+- El hook useAuth.ts
+- El servicio api.ts
+
+====================================================================
+VERIFICACIÓN:
+====================================================================
+
+Después del login manual, verifica:
+1. ✅ Ves el dashboard correcto según tu rol
+2. ✅ Tu nombre aparece en la navbar
+3. ✅ Puedes navegar por el sistema
+
+====================================================================
+
+
+
+

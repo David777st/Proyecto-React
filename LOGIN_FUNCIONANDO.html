@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Login - Gestor de Archivos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Test de Login</h1>
+        
+        <div class="info">
+            <strong>ℹ️ Información:</strong><br>
+            Este es un test independiente del login.<br>
+            Si funciona aquí pero no en el frontend, el problema es el componente de React.
+        </div>
+
+        <div class="form-group">
+            <label>Usuario:</label>
+            <select id="userSelect" onchange="fillCredentials()">
+                <option value="">Selecciona un usuario...</option>
+                <option value="user">Usuario Regular (facturador8)</option>
+                <option value="admin">Administrador (facturador777)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="tu@email.com">
+        </div>
+
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+
+        <button onclick="testLogin()">Iniciar Sesión</button>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function fillCredentials() {
+            const select = document.getElementById('userSelect');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            
+            if (select.value === 'user') {
+                email.value = 'facturador8@empresa.com';
+                password.value = 'facturador8';
+            } else if (select.value === 'admin') {
+                email.value = 'facturador777@empresa.co';
+                password.value = 'facturador777';
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+
+            if (!email || !password) {
+                showResult('Por favor completa todos los campos', 'error');
+                return;
+            }
+
+            showResult('Enviando credenciales...', 'info');
+
+            try {
+                const response = await fetch('http://localhost:8000/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(
+                        `✅ Login Exitoso!<br><br>
+                        <strong>Usuario:</strong> ${data.user.nombre}<br>
+                        <strong>Email:</strong> ${data.user.email}<br>
+                        <strong>Rol:</strong> ${data.user.rol}<br>
+                        <strong>Token:</strong> ${data.access_token.substring(0, 30)}...<br><br>
+                        <em>Redirigiendo al dashboard...</em>`,
+                        'success'
+                    );
+
+                    // Guardar en localStorage
+                    localStorage.setItem('token', data.access_token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    // Redirigir después de 2 segundos
+                    setTimeout(() => {
+                        window.location.href = 'http://localhost:3000/dashboard';
+                    }, 2000);
+                } else {
+                    showResult(`❌ Error: ${data.detail || 'Login fallido'}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ Error de conexión: ${error.message}`, 'error');
+            }
+        }
+
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = message;
+            resultDiv.className = 'result ' + type;
+            resultDiv.style.display = 'block';
+        }
+
+        // Auto-completar con usuario por defecto
+        window.onload = function() {
+            document.getElementById('userSelect').value = 'user';
+            fillCredentials();
+        };
+    </script>
+</body>
+</html>
+
+
+
+

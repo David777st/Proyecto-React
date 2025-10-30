@@ -1,0 +1,195 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                  SISTEMA REINICIADO CON LOGS COMPLETOS               ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+✅ BACKEND: http://localhost:8000 - FUNCIONANDO
+✅ FRONTEND: http://localhost:3000 - COMPILANDO...
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 CAMBIOS REALIZADOS EN ESTA SESIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Logs completos agregados en:
+   • LoginForm.tsx   → Muestra email y password enviados
+   • useAuth.ts      → Muestra inicio de proceso y respuesta
+   • api.ts          → Muestra URL, status code y errores detallados
+
+✅ Backend verificado:
+   • Test directo exitoso (Status 200)
+   • Usuarios confirmados en base de datos
+   • CORS configurado correctamente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 INSTRUCCIONES PASO A PASO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASO 1: Espera 30 segundos
+   ⏱️  React está compilando el frontend...
+
+PASO 2: Abre el navegador
+   🌐 http://localhost:3000
+
+PASO 3: Abre DevTools
+   🔧 Presiona F12
+   📝 Ve a la pestaña "Console"
+
+PASO 4: Intenta hacer login
+   📧 Email:    facturador8@empresa.com
+   🔑 Password: facturador8
+
+PASO 5: Observa los logs en la consola
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 LOGS QUE DEBERÍAS VER (SI TODO FUNCIONA)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Flujo esperado:
+
+📝 LoginForm - Formulario enviado
+📧 Email: facturador8@empresa.com
+🔑 Password: ***or8
+✅ Validación pasada, enviando al hook useAuth...
+
+🔐 useAuth.login - Iniciando proceso de login
+📧 Email recibido: facturador8@empresa.com
+🔑 Password recibido: ***or8
+
+🔐 Intentando login: facturador8@empresa.com
+📡 URL: http://localhost:8000/auth/login
+📡 Response status: 200
+✅ Login exitoso: facturador8@empresa.com
+
+✅ useAuth.login - Respuesta recibida del API
+👤 Usuario: facturador 8
+🎫 Token: mock_token_8_factură...
+
+→ Redirigiendo a /dashboard ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  LOGS QUE VERÍAS SI HAY ERROR 401
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Si falla:
+
+📝 LoginForm - Formulario enviado
+📧 Email: facturador8@empresa.com
+🔑 Password: ***or8
+✅ Validación pasada, enviando al hook useAuth...
+
+🔐 useAuth.login - Iniciando proceso de login
+📧 Email recibido: facturador8@empresa.com
+🔑 Password recibido: ***or8
+
+🔐 Intentando login: facturador8@empresa.com
+📡 URL: http://localhost:8000/auth/login
+📡 Response status: 401
+❌ Error del servidor: {detail: "Contraseña incorrecta"}
+
+❌ useAuth.login - Error capturado: ...
+💬 Mensaje de error: ...
+
+→ Los logs mostrarán EXACTAMENTE qué está fallando
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 PRUEBA ALTERNATIVA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Si el login NO funciona en la aplicación React:
+
+1. Abre el archivo: TEST_DIRECTO_NAVEGADOR.html (doble clic)
+2. Haz clic en "Probar Login"
+3. Observa el resultado:
+
+   ✅ Si funciona ahí:
+      → El problema es el componente React (LoginForm o useAuth)
+      → El backend está bien
+
+   ❌ Si NO funciona ahí:
+      → El problema es el backend o la conexión
+      → Verifica que el backend esté corriendo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 VERIFICACIÓN DEL BACKEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+El backend debe mostrar al iniciar:
+
+╔════════════════════════════════════════════════════════════╗
+║  CREDENCIALES DE USUARIOS EN LA BASE DE DATOS
+╚════════════════════════════════════════════════════════════╝
+
+👤 Usuario ID: 8
+   Email:    facturador8@empresa.com
+   Password: facturador8
+   Rol:      usuario
+   Estado:   ✅ Activo
+
+👤 Usuario ID: 9
+   Email:    facturador777@empresa.co
+   Password: facturador777
+   Rol:      admin
+   Estado:   ✅ Activo
+
+Si NO ves esto, el backend no está conectado a MySQL correctamente.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📌 CREDENCIALES DISPONIBLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USUARIO REGULAR (ROL: usuario):
+   📧 facturador8@empresa.com
+   🔑 facturador8
+
+ADMINISTRADOR (ROL: admin):
+   📧 facturador777@empresa.co
+   🔑 facturador777
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  NOTAS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❗ Los errores de WebSocket SON NORMALES
+   WebSocket connection to 'ws://localhost:3000/ws' failed
+   → Estos son del hot-reload de React, ignóralos
+
+❗ Ignora "Failed to load resource" si es sobre /ws
+   → Solo presta atención al error de /auth/login
+
+❗ Mira AMBAS consolas:
+   • Consola del navegador (F12) → Logs del frontend
+   • Ventana de Python → Logs del backend
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📂 ARCHIVOS CREADOS PARA AYUDARTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ TEST_DIRECTO_NAVEGADOR.html
+   → Prueba el login sin React (test aislado)
+
+✅ SOLUCION_FINAL_401.md
+   → Documentación completa del problema y solución
+
+✅ RESUMEN_CAMBIOS.md
+   → Resumen de todos los cambios realizados
+
+✅ REINICIAR_Y_DEBUGGEAR.bat
+   → Script para reiniciar con logs mejorados
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 QUÉ NECESITO DE TI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Intenta hacer login en: http://localhost:3000
+2. Presiona F12 y ve a Console
+3. COPIA TODO el contenido de la consola
+4. Envíamelo aquí
+
+Con esos logs podré ver EXACTAMENTE qué está fallando.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👉 AHORA: Abre http://localhost:3000 y presiona F12 ✅
+
+
+
+
